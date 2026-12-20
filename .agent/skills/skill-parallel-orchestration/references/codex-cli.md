@@ -46,9 +46,14 @@ found two wiring defects, and the full test evidence was still pending for that 
 
 The [Codex subagents guide](https://learn.chatgpt.com/docs/agent-configuration/subagents#approvals-and-sandbox-controls)
 states that agents inherit the parent sandbox and approval settings. A custom role's
-`sandbox_mode` field cannot enforce a separate sandbox. Treat the read-only brief as a
-behavioral requirement, and use an effective read-only host policy where a hard boundary is required.
-The fingerprint gate detects a covered mutation and invalidates the verdict.
+`sandbox_mode` and `approval_policy` fields cannot override that policy. Instruct critics to
+report findings and leave files and Git state untouched. Before claiming technical read-only
+enforcement, confirm the parent policy blocks writes to the reviewed artifacts and cannot
+approve them during the round.
+
+Compare the fingerprint from before the round, each critic's quoted value and the value after
+the round. A mismatch invalidates the verdict. A missing value leaves it unverified.
+See [the freeze rule](../SKILL.md#241-the-freeze-rule-and-the-fingerprint).
 
 The reviewer declined a write to an ignored fixture under its role instructions. No write
 attempt was made. Loading the project's TOML for that named role and runtime write enforcement

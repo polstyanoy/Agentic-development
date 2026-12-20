@@ -62,3 +62,7 @@ request in the prompt, not a boundary. Compare the tree fingerprint after each r
 **TASK 149.** The fresh Codex reviewer declined the ignored-file write under its
 role instructions. The probe did not establish that the runtime denied a write or
 that the project's TOML loaded. See the [audit](../reviews/framework-audit-149.md).
+
+**VND-1 implementation.** The generated Codex roles now leave enforcement to the
+parent policy and ask critics to avoid edits. See the [TASK 148 audit](../reviews/framework-audit-148.md)
+for the configuration checks and the limits of the runtime probe.
