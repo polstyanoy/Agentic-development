@@ -73,6 +73,12 @@ a closed item is the answer to a question someone will ask again.
 ## Discovered issues / work-items
 
 <!-- feedback:discovered-issues -->
+- **WI-70** [Cursor, Gemini CLI and Antigravity: install the generated critic wrappers and give each vendor's adapter a parity check](backlog/wi-70-cursor-gemini-cli-and-antigravity-install-the-generated-critic-wrappers-and-give-each-vendor-s-adapter-a-parity-check.md) — effort `M`, status `open`, opened 2026-12-20
+- **WI-69** [Workflow invocation in Codex: an alias table in `AGENTS.md`, then command skills under `.agents/skills`](backlog/wi-69-workflow-invocation-in-codex-an-alias-table-in-agents-md-then-command-skills-under-agents-skills.md) — effort `S`, status `open`, opened 2026-12-20
+- **WI-68** [A model map for non-Claude roles (Claude class to Codex model and reasoning effort), chosen at install time](backlog/wi-68-a-model-map-for-non-claude-roles-claude-class-to-codex-model-and-reasoning-effort-chosen-at-install-time.md) — effort `M`, status `open`, opened 2026-12-20
+- **WI-67** [Doctor checks per vendor: role files, bootstrap freshness, model IDs against the vendor catalog](backlog/wi-67-doctor-checks-per-vendor-role-files-bootstrap-freshness-model-ids-against-the-vendor-catalog.md) — effort `M`, status `open`, opened 2026-12-20
+- **WI-66** [A committed vendor-neutral home for project operational knowledge, and a rule that no vendor's memory is its only copy](backlog/wi-66-a-committed-vendor-neutral-home-for-project-operational-knowledge-and-a-rule-that-no-vendor-s-memory-is-its-only-copy.md) — effort `M`, status `open`, opened 2026-12-20
+- **WI-65** [A Codex role set beyond the three critics, generated from the manifest and installed into `.codex/agents`](backlog/wi-65-a-codex-role-set-beyond-the-three-critics-generated-from-the-manifest-and-installed-into-codex-agents.md) — effort `M`, status `open`, opened 2026-12-20
 - **WI-64** [The forward check on mermaid 12.3 or later](backlog/wi-64-the-forward-check-on-mermaid-12-3-or-later.md) — effort `L`, status `open`, opened 2026-11-08
 - **WI-59** [A file planted in the work tree runs under the pytest rules, a full audit scan and the venv's start](backlog/wi-59-a-file-planted-in-the-work-tree-runs-under-the-pytest-rules-a-full-audit-scan-and-the-venv-s-start.md) — effort `M`, status `open`, opened 2026-10-29
 - **WI-57** [The scanner audits the environment of pip-audit instead of the project](backlog/wi-57-the-scanner-audits-the-environment-of-pip-audit-instead-of-the-project.md) — effort `M`, status `open`, opened 2026-10-27

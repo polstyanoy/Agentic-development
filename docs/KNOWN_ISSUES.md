@@ -44,6 +44,8 @@ slug: at-6-teamdelete-does-not-clean-up-after-protocol-shutdown  # == filename s
 | `TS-N` | `test-suite` | The framework's own test suite: runners, fixtures and scratch space under `tests/`. |
 | `MR-N` | `mermaid` | `mermaid-authoring-guidelines` scripts: the figure lint, the render check and the renderer setup. |
 | `PT-N` | `portability` | A script that fails on a platform or an OS encoding the framework supports (native Windows, `cp1251`) and that no component category covers. |
+| `INS-N` | `installer` | `System/scripts/install.py` and `System/scripts/installer/`: vendor profiles, install / update / switch / uninstall / doctor, the installer state. |
+| `VND-N` | `vendor-adapters` | Non-Claude vendor adapters: the `skill-parallel-orchestration` references, the generated wrappers and the runtime claims they make about a vendor. |
 
 **Status vocabulary:** `open` · `fixed` · `documented` (accepted; guidance written) ·
 `by-design` (intended trade-off, not a defect) · `mitigated` · `wontfix`.
@@ -111,6 +113,11 @@ the matching `## <category>` heading here, in ID order.
 
 - **HK-1** [PostToolUse fires only on successful tool calls — cannot capture Bash failures](issues/hk-1-posttooluse-fires-only-on-successful-tool-calls-cannot-capture-bash-failures.md) — status `documented`, opened 2026-07-13
 
+## installer
+
+- **INS-1** [`update` leaves the framework block of `AGENTS.md` and `GEMINI.md` at the version of the last `install`](issues/ins-1-update-leaves-the-framework-block-of-agents-md-and-gemini-md-at-the-version-of-the-last-install.md) — severity `SEV-2`, status `open`, opened 2026-12-20
+- **INS-2** [The installer state records one vendor: a second `install` merges vendors, and `switch` removes the other vendor's bootstrap and links](issues/ins-2-the-installer-state-records-one-vendor-a-second-install-merges-vendors-and-switch-removes-the-other-vendor-s-bootstrap-and-links.md) — severity `SEV-2`, status `open`, opened 2026-12-20
+
 ## mermaid
 
 - **MR-1** [The renderer setup and the render check refuse every browser on native Windows](issues/mr-1-the-renderer-setup-and-the-render-check-refuse-every-browser-on-native-windows.md) — severity `SEV-3`, status `fixed`, opened 2026-10-29 · **fixed 2026-10-30** (TASK 137): the setup and the render check run on Windows under Git Bash, on browser build 156
@@ -119,6 +126,7 @@ the matching `## <category>` heading here, in ID order.
 ## portability
 
 - **PT-1** [Four scripts read or write text in the encoding of the locale](issues/pt-1-four-scripts-read-or-write-text-in-the-encoding-of-the-locale.md) — severity `SEV-4`, status `fixed`, opened 2026-10-29 · **fixed 2026-10-30** (TASK 139): the seven calls pass `encoding="utf-8"`, and `tests/test_text_encoding.py` fails on a text call with no encoding under `.agent/` and `System/`
+- **PT-2** [The tree-fingerprint formula and the documented commands are POSIX-only, and Codex on Windows runs PowerShell](issues/pt-2-the-tree-fingerprint-formula-and-the-documented-commands-are-posix-only-and-codex-on-windows-runs-powershell.md) — severity `SEV-2`, status `open`, opened 2026-12-20
 
 ## register
 
@@ -152,6 +160,7 @@ the matching `## <category>` heading here, in ID order.
 - **SS-4** [tests/test_concurrent_state.py deletes the live latest.yaml when run by hand](issues/ss-4-tests-test-concurrent-state-py-deletes-the-live-latest-yaml-when-run-by-hand.md) — severity `SEV-4`, status `fixed`, opened 2026-10-26 · **fixed 2026-10-26** (TASK 128): the script is removed
 - **SS-5** [Two SS-1 tests write the state of an outer repository when TMPDIR lies inside a git work tree](issues/ss-5-two-ss-1-tests-write-the-state-of-an-outer-repository-when-tmpdir-lies-inside-a-git-work-tree.md) — severity `LOW`, status `fixed`, opened 2026-10-26 · **fixed 2026-10-26** (TASK 128): both tests skip
 - **SS-6** [The list-item pattern of update_state.py's reader is quadratic in a run of spaces](issues/ss-6-the-list-item-pattern-of-update-state-py-s-reader-is-quadratic-in-a-run-of-spaces.md) — severity `LOW`, status `fixed`, opened 2026-10-26 · **fixed 2026-10-26** (TASK 128): a linear pattern and `str.rstrip`
+- **SS-7** [Session state keeps no VDD round number and no last fingerprint: a resumed task restarts the round bound](issues/ss-7-session-state-keeps-no-vdd-round-number-and-no-last-fingerprint-a-resumed-task-restarts-the-round-bound.md) — severity `SEV-3`, status `open`, opened 2026-12-20
 
 ## test-suite
 
@@ -163,6 +172,11 @@ the matching `## <category>` heading here, in ID order.
 - **FW-1** [Spec-validator bypass token matches anywhere in content](issues/validator-bypass-substring.md) — severity `SEV-4`, status `fixed`, opened 2026-07-20 · **fixed 2026-10-29** (TASK 136): the token counts only in the first h1 outside a fenced block
 - **VAL-1** [validate_skill.py passes frontmatter that strict YAML parsers reject (unquoted colon in description)](issues/val-1-validate-skill-py-passes-frontmatter-that-strict-yaml-parsers-reject-unquoted-colon-in-description.md) — severity `SEV-4`, status `fixed`, opened 2026-07-13
 - **VAL-2** [run_eval.py trigger probe false-negatives: name competition with installed skill and first-call strictness](issues/val-2-run-eval-py-trigger-probe-false-negatives-name-competition-with-installed-skill-and-first-call-strictness.md) — severity `SEV-3`, status `fixed`, opened 2026-07-13 · **fixed 2026-07-30** (v3.21.10, `31db854`): both names counted, exact matching, an 8-call budget across message boundaries; instrument failure now distinguishable from a real non-trigger
+
+## vendor-adapters
+
+- **VND-1** [Codex critics rely on `sandbox_mode`, which an agent file does not override per the current Codex docs](issues/vnd-1-codex-critics-rely-on-sandbox-mode-which-an-agent-file-does-not-override-per-the-current-codex-docs.md) — severity `SEV-2`, status `open`, opened 2026-12-20
+- **VND-2** [`codex-cli.md` describes Codex as of 2026-06: no `fork_turns`, no peer messaging, a retired model as the example](issues/vnd-2-codex-cli-md-describes-codex-as-of-2026-06-no-fork-turns-no-peer-messaging-a-retired-model-as-the-example.md) — severity `SEV-3`, status `open`, opened 2026-12-20
 
 ## wiring
 
@@ -177,6 +191,8 @@ the matching `## <category>` heading here, in ID order.
 - **WIR-9** [The "advisory" register-scan step exits 2](issues/wir-9-the-advisory-register-scan-step-exits-2.md) — severity `SEV-2`, status `fixed`, opened 2026-08-04 · **fixed 2026-08-04** (TASK 097): an unreadable path exits 3, not 2; `--allow-missing` names and skips the artifacts this framework archives, and the CI step passes in the archived state
 - **WIR-10** [The ARC-1 default flip was applied to schemas.py and tool_runner.py but not to the CLI/library entry point the…](issues/wir-10-the-arc-1-default-flip-was-applied-to-schemas-py-and-tool-runner-py-but-not-to-the-cli-library-entry-point-the.md) — severity `SEV-4`, status `fixed`, opened 2026-08-04 · **fixed 2026-08-04** (TASK 098): closed by the ARC-7/ARC-8 default flip — CLI and dispatcher now both return `conflict` (rc 1) for the record's own reproduction
 - **WIR-11** [Four review checklists were rewritten to forbid glyph severities as a normative rule, but the reviewer prompts…](issues/wir-11-four-review-checklists-were-rewritten-to-forbid-glyph-severities-as-a-normative-rule-but-the-reviewer-prompts.md) — severity `SEV-4`, status `fixed`, opened 2026-08-04 · **fixed 2026-08-04** (WIR wiring batch): same fix as WIR-2 — checklist and prompt halves of every review phase now state one severity vocabulary
+- **WIR-12** [`vdd-03-develop` runs the adversarial review as an in-session persona, against the fresh-context rule of `vdd-adversarial`](issues/wir-12-vdd-03-develop-runs-the-adversarial-review-as-an-in-session-persona-against-the-fresh-context-rule-of-vdd-adversarial.md) — severity `SEV-2`, status `open`, opened 2026-12-20
+- **WIR-13** [`AGENTS.md` addresses Cursor, and its direct reference rule for Codex contradicts the runtime detector that `vdd-multi` runs](issues/wir-13-agents-md-addresses-cursor-and-its-direct-reference-rule-for-codex-contradicts-the-runtime-detector-that-vdd-multi-runs.md) — severity `SEV-4`, status `open`, opened 2026-12-20
 
 
 
