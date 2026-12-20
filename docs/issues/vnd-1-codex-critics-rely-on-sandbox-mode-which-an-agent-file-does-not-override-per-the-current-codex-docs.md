@@ -17,9 +17,9 @@ component: .agent/skills/skill-parallel-orchestration
 **Symptom.** The framework states that Codex enforces a read-only critic through
 `sandbox_mode = "read-only"` in the agent file.
 
-- `.agent/skills/skill-parallel-orchestration/SKILL.md:93` `` Codex by `sandbox_mode="read-only"` ``
-- `.agent/skills/skill-parallel-orchestration/references/codex-cli.md:41` `This is enforced by the runtime, not by prompt`
-- `.codex/agents/critic-logic.toml:4` `sandbox_mode = "read-only"` — the same line stands in the two
+- `.agent/skills/skill-parallel-orchestration/SKILL.md:93@5548897` `` Codex by `sandbox_mode="read-only"` ``
+- `.agent/skills/skill-parallel-orchestration/references/codex-cli.md:41@5548897` `This is enforced by the runtime, not by prompt`
+- `.codex/agents/critic-logic.toml:4@5548897` `sandbox_mode = "read-only"` — the same line stands in the two
   other critics.
 
 The Codex subagents page lists `sandbox_mode` among the keys an agent file does not override.
@@ -38,7 +38,7 @@ unmeasured.
 **Effect.** If the docs hold, a Codex critic or reviewer runs with the parent's write access. In
 `vibe_tree` the parent can write to the project root (`codex debug prompt-input`,
 `<permission_profile>`). The read-only guarantee then rests on the fingerprint gate of
-`.agent/workflows/vdd-03-develop.md:55` `**Integrity of the artifact (gate, before acting on any finding)**`.
+`.agent/workflows/vdd-03-develop.md:55@5548897` `**Integrity of the artifact (gate, before acting on any finding)**`.
 PT-2 weakens that gate on Codex.
 
 **Reproduction (to run).**
@@ -58,3 +58,7 @@ request in the prompt, not a boundary. Compare the tree fingerprint after each r
 3. correct the wrapper text in `scripts/wrappers_manifest.json` and regenerate the wrappers.
 
 **Related.** VND-2, PT-2, WI-65.
+
+**TASK 149.** The fresh Codex reviewer declined the ignored-file write under its
+role instructions. The probe did not establish that the runtime denied a write or
+that the project's TOML loaded. See the [audit](../reviews/framework-audit-149.md).

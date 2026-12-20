@@ -17,9 +17,9 @@ component: .agent/skills/skill-parallel-orchestration
 **Symptom.** The Codex reference was written from documentation fetched on 2026-06-10. No run on
 Codex has checked it.
 
-- `.agent/skills/skill-parallel-orchestration/references/codex-cli.md:3` `fetched 2026-06-10), NOT yet validated on a real runtime`
-- `.agent/skills/skill-parallel-orchestration/references/codex-cli.md:17` `not documented as peer messaging`
-- `.agent/skills/skill-parallel-orchestration/references/codex-cli.md:22` `` (e.g. `"gpt-5.4"`) ``
+- `.agent/skills/skill-parallel-orchestration/references/codex-cli.md:3@5548897` `fetched 2026-06-10), NOT yet validated on a real runtime`
+- `.agent/skills/skill-parallel-orchestration/references/codex-cli.md:17@5548897` `not documented as peer messaging`
+- `.agent/skills/skill-parallel-orchestration/references/codex-cli.md:22@5548897` `` (e.g. `"gpt-5.4"`) ``
 
 Codex CLI 0.171.0-alpha.13.2 differs on four points. Source: `codex debug prompt-input`, block
 `<multi_agent_role>`, 2026-12-20.
@@ -60,3 +60,7 @@ Models:
 The SCAFFOLD banner stays until the validation run of the reference.
 
 **Related.** VND-1, WIR-12, WI-68.
+
+**TASK 149.** The [reference](../../.agent/skills/skill-parallel-orchestration/references/codex-cli.md)
+records the WIR-12 observation. Multi-critic validation and effective reviewer permissions
+remain open.

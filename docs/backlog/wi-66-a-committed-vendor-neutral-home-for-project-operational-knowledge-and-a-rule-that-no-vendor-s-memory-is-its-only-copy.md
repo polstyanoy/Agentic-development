@@ -17,9 +17,9 @@ component: '.agent/skills/artifact-management'
 
 **Signal.** The framework assigns long-term project knowledge to the memory of the platform.
 
-- `System/Docs/SESSION_CONTEXT_GUIDE.md:90` `Project patterns, preferences, long-term knowledge` — the
+- `System/Docs/SESSION_CONTEXT_GUIDE.md:95` `Project patterns, preferences, long-term knowledge` — the
   row of the platform memory layer.
-- `System/Docs/SESSION_CONTEXT_GUIDE.md:95` `Session state works identically across all supported platforms (Claude Code, Gemini CLI, Cursor IDE)`
+- `System/Docs/SESSION_CONTEXT_GUIDE.md:100` `Session state works identically across all supported platforms (Claude Code, Gemini CLI, Cursor IDE)`
   — the list has no Codex.
 
 No artifact of the framework holds environment rules.

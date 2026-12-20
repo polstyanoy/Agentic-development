@@ -15,30 +15,30 @@ version: 3.12
 
 Before applying any protocol below, **use the `Read` tool to load the matching reference file now**. Do not proceed to §2 with only this SKILL.md in context — the reference supplies the concrete tool names and invocation syntax that the universal concepts below need to become executable.
 
-### 1.1 Detection
+### 1.1 Runtime selection
 
-Walk upward from the current working directory toward the filesystem root (or stop at a `.git` boundary if that's closer) and check for vendor markers:
+1. Use a confirmed `runtime` hint from the caller or bootstrap. In Codex, `runtime: codex`
+   selects `codex-cli.md` even if Claude or Cursor files are installed in the same checkout.
+2. Without a hint, identify the current tool surface. Codex exposes `spawn_agent` with
+   `fork_turns`, and Claude Code exposes `Agent` with `subagent_type`. Use the matching reference.
+3. If the tools leave the runtime unclear, inspect the worktree for these installation markers.
+   Select a reference only if the markers uniquely identify a vendor.
 
-| Runtime indicator (first match wins) | `Read` | Status |
+| Runtime | Fallback installation marker | Reference |
 |---|---|---|
-| `CLAUDE.md` + `.claude/agents/` present | [`references/claude-code.md`](references/claude-code.md) | Reference implementation (complete, smoke-tested) |
-| `.codex/agents/` directory present | [`references/codex-cli.md`](references/codex-cli.md) | **Scaffold** — primitives documented from primary docs (parallel ✅ confirmed); not yet e2e-validated |
-| `GEMINI.md` present, no `.claude/agents/` | [`references/gemini-cli.md`](references/gemini-cli.md) | **Scaffold** — subagent format documented; ⚠️ Layer-A (parallel) unconfirmed in primary docs |
-| `.cursor/` directory present | [`references/cursor.md`](references/cursor.md) | **Scaffold** — primitives documented from primary docs (parallel ✅ max-10); not yet e2e-validated |
-| `.antigravity/` directory present (provisional — ⚠️ ambiguous: Antigravity shares `AGENTS.md` w/ Codex + `~/.gemini/` w/ Gemini) | [`references/antigravity.md`](references/antigravity.md) | **Scaffold** — primitives documented (parallel ✅ async); dynamic-first (static custom-agent wrappers scaffolded); not e2e-validated |
-| None of the above, or vendor has no parallel-spawn primitive | [`references/sequential-fallback.md`](references/sequential-fallback.md) | Universal-by-design; unvalidated on non-Claude runtimes (see file for caveats) |
+| Claude Code | `CLAUDE.md` and `.claude/agents/` | [claude-code.md](references/claude-code.md) |
+| Codex | `.codex/agents/` | [codex-cli.md](references/codex-cli.md) |
+| Gemini CLI | `GEMINI.md` | [gemini-cli.md](references/gemini-cli.md) |
+| Cursor | `.cursor/` | [cursor.md](references/cursor.md) |
+| Antigravity | `.antigravity/` (provisional) | [antigravity.md](references/antigravity.md) |
 
-> **Scaffold status (Tasks 080–081, 2026-06-10):** the Codex / Cursor / Antigravity / Gemini references + critic wrappers were authored from vendor docs but **not yet validated on real runtimes** — each carries a ⚠️ banner and graduates to ✅ only after one operator-run `/vdd-multi --no-fix` on the actual CLI. Scaffold critic wrappers are **generated** from one manifest by [`scripts/generate_wrappers.py`](scripts/generate_wrappers.py) (item 6e) — edit `scripts/wrappers_manifest.json`, never the generated wrappers; Claude Code stays the hand-maintained reference. `AGENTS.md` alone is **not** a Codex/Antigravity marker (cross-vendor) — Codex keys on `.codex/agents/`, Antigravity on a provisional `.antigravity/` (ambiguous); tie-break via §1.2. First-match-wins keeps Claude Code precedence in this (Claude) repo.
+### 1.2 Ambiguous or unavailable runtime
 
-If `cwd` is not the project root, walk up looking for the first marker; stop at `.git/` or filesystem root. If no marker found, the skill is being invoked outside a framework-managed project — emit a warning to the caller rather than silently falling back, then load `sequential-fallback.md`.
-
-### 1.2 Tie-break when multiple indicators match
-
-If a repo carries both `CLAUDE.md` and `GEMINI.md` (multi-vendor support), the agent cannot reliably introspect which CLI is hosting it. Use these concrete signals, in order:
-
-1. **Tool-list fingerprint**: if the agent has the `Agent` tool with a `subagent_type` parameter — load `claude-code.md`. With agent teams on, `SendMessage` is present too. If it has a Gemini-specific `run_shell_command` or Cursor's Composer primitives — load the matching reference. Tool availability is the most reliable signal.
-2. **Explicit caller hint**: if the orchestrator passed a `runtime:` parameter in the skill invocation, honor it.
-3. **Fallback**: if still ambiguous, emit a warning "ambiguous runtime; defaulting to sequential-fallback" and load `sequential-fallback.md`. Do not guess silently.
+If the remaining markers disagree or independent dispatch is unavailable, record the reason
+and load [sequential-fallback.md](references/sequential-fallback.md). Each adapter reference
+records its validation scope. The critic wrappers for non-Claude vendors are generated from
+[scripts/wrappers_manifest.json](scripts/wrappers_manifest.json) by
+[scripts/generate_wrappers.py](scripts/generate_wrappers.py).
 
 ---
 
@@ -90,8 +90,9 @@ If a repo carries both `CLAUDE.md` and `GEMINI.md` (multi-vendor support), the a
 > `Script Contract` of the role's own checklist) and belongs to the instance, not to this rule.
 
 **Teammates are read-only wherever the adapter enforces it** — Claude Code by the `tools:`
-whitelist, Codex by `sandbox_mode="read-only"`, Cursor by `readonly:true`. Two adapters do **not**
-enforce it: Gemini's whitelist is an unverified guess at the live tool registry, and Antigravity's
+whitelist and Cursor by `readonly:true`. Codex reviewers inherit the parent sandbox and
+approval settings. Verify an effective host restriction before claiming a read-only boundary.
+Gemini's whitelist is an unverified guess at the live tool registry. Antigravity's
 `agent.json` carries no read-only field at all, so there the guarantee is a sentence in a system
 prompt — a request, not a boundary. State it that way rather than as a property, and treat the
 enforcement gap on those two as open. On the sequential role-switch path (§7) there is no separate
@@ -139,25 +140,20 @@ While a round runs, the caller writes that output outside the work tree or to an
 the formula below hashes the content of every untracked file, so an untracked report moves the
 value.
 
-**The fingerprint is a property, not a command.** Any value that changes when an artifact under
-review changes. In a git repository:
+In a Git worktree, run the portable fingerprint tool:
 
-```sh
-{ git rev-parse HEAD; git status --porcelain; git diff HEAD --binary --no-ext-diff --no-textconv; git ls-files --others --exclude-standard -z | xargs -0 -r shasum -a 256; } | shasum -a 256 | cut -c1-12
+```text
+python .agent/tools/tree_fingerprint.py
 ```
 
-Run it at the top level of the work tree. It covers the commit, the porcelain listing, the tracked
-diff with binary content, and the content of every untracked file that is not ignored.
-`--no-ext-diff --no-textconv` keep a user's diff driver out of the value. It does not cover ignored
-files or the content of a nested repository, which the listing shows as one directory. Nor does it
-see these edits:
+The caller runs it at the top level of the work tree. It covers HEAD, porcelain status, the
+index, the tracked binary diff and the contents or stored link targets of non-ignored
+untracked files. The command works from PowerShell and Git Bash. On a host that exposes
+the interpreter as `python3`, use `python3 .agent/tools/tree_fingerprint.py`. A nonzero exit
+makes the fingerprint unavailable. The content of a nested repository, content inside a submodule,
+ignored files and untracked file modes are outside this measurement.
 
-- the target of an untracked symbolic link that points nowhere, or an untracked file it cannot read;
-- a mode change of an untracked file;
-- an edit to `.git/info/exclude` or a global excludes file, which moves a file out of coverage;
-- an edit inside a submodule after its first change.
-
-Outside a repository, any equivalent works — a hash over the file list and the file contents.
+Outside a repository, use an equivalent measurement of the declared artifact set.
 
 The line goes in the same block as `Tests:` and `Scan:`:
 

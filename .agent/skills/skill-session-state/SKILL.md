@@ -110,6 +110,43 @@ python3 ...scripts/update_state.py ... --add_decision "Chose Redux over Context 
 *   **Add Blocker**: `--add_blocker "Waiting for API key"`
 *   **Clear Blockers**: `--clear_blockers` (Use when unblocked)
 
+### 5.3 VDD review checkpoints
+
+The VDD entry points share `.agent/sessions/vdd-review.json`. Each entry uses the task's
+canonical ID from the plan or task document, independent of vendor and workflow mode.
+The tool uses the existing session lock and atomic replace. General updates to
+`latest.yaml` leave the checkpoint available across resumption and task switches.
+
+```text
+python -I -B .agent/tools/vdd_review_state.py --task <task-id> show
+python -I -B .agent/tools/vdd_review_state.py --task <task-id> start <fingerprint>
+python -I -B .agent/tools/vdd_review_state.py --task <task-id> finish <round> <fingerprint> <result>
+```
+
+On a host that exposes the interpreter as `python3`, use `python3 -I -B` for these commands.
+
+Start reserves one of three attempts and returns its number, fingerprint and `started`
+status. Finish takes the reserved number and fingerprint and accepts `approved`,
+`rejected` or `interrupted`. The caller checks the quoted task ID and reserved round,
+along with the caller's fresh fingerprint and the reviewer's quote, before saving a verdict.
+An unavailable checkpoint or a command error blocks that transition.
+
+On resume, read the entry before editing the artifact. If the original reviewer for the
+recorded task and round is available and the tree matches, collect that attempt without
+reserving or dispatching another. If that reviewer is lost
+or the tree changed, finish it as `interrupted` and count it as spent. After a saved
+`approved`, first check the completion record for that same task. If it shows completion,
+return the recorded result without replaying finalization or writing state. If finalization
+is still pending, continue only when the worktree matches the saved fingerprint. If the
+tree changed before completion could be recorded, pause for operator reconciliation.
+Keep the saved approval and spent count. After a rejected or interrupted attempt, start
+another only with a fresh fingerprint and a remaining round.
+At round three without approval, escalate. For a legacy in-flight VDD session without
+a checkpoint, recover only after the operator confirms the number and fingerprint of the
+last spent review from evidence. Invoke `recover <round> <fingerprint>` with the same
+`--task` key. It records the round as interrupted and refuses to overwrite a checkpoint.
+If the evidence is unavailable, pause before dispatch.
+
 ## 6. Shared State Protocol (v2 - Concurrent)
 > **For Parallel Agents**: When multiple agents run simultaneously, they must NOT overwrite each other's state in `latest.yaml`.
 

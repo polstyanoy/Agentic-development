@@ -16,17 +16,17 @@ component: skill-session-state
 
 **Symptom.** The VDD loop bounds the roast→fix rounds at three.
 
-- `.agent/workflows/vdd-03-develop.md:62` `**Bound: max 3 roast→fix rounds.**`
+- `.agent/workflows/vdd-03-develop.md:62@5548897` `**Bound: max 3 roast→fix rounds.**`
 
 `update_state.py` has no argument for a round number or a fingerprint.
 
-- `.agent/skills/skill-session-state/scripts/update_state.py:409` `parser.add_argument("--mode", required=True`
+- `.agent/skills/skill-session-state/scripts/update_state.py:409@5548897` `parser.add_argument("--mode", required=True`
   — lines 409–417 define `--mode`, `--task`, `--status`, `--summary`, `--predicted_steps`,
   `--add_decision`, `--add_blocker`, `--clear_blockers`, `--add_completed_task`.
 
 Resumption restarts the task at its first step.
 
-- `.agent/workflows/vdd-05-run-full-task.md:81` `resumes from Step 2 (Step A) for that task`
+- `.agent/workflows/vdd-05-run-full-task.md:81@5548897` `resumes from Step 2 (Step A) for that task`
 
 **Effect.**
 
@@ -42,3 +42,8 @@ Resumption restarts the task at its first step.
 - The resume rule of `vdd-05-run-full-task` continues from the recorded round, not from Step A.
 
 **Related.** PT-2.
+
+**TASK 149.** The single-task and chain entry points use a shared, worktree-local review
+checkpoint. Separate-process regression tests reload round two and its fingerprint, spend the
+third round, and reject a fourth. The [audit](../reviews/framework-audit-149.md) records
+Windows coverage and the linked PT-2 dependency.
