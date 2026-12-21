@@ -84,6 +84,11 @@ The workflows are organized into three categories:
 | **VDD Run Full Task** | Runs those reviews through the plan with a mandatory inter-task HITL gate, no auto-commit, and a shared round checkpoint on resume. Supports `--dry-run` and `--auto-continue=<sec>`. Keeps each task's status and checklist (`skill-planning-format` §2.2). | `run vdd-05-run-full-task` or `/vdd-develop-all` |
 | **Heal Issues** | **The Ledger Burn-Down Engine.** Consumes `docs/issues/` (fed by the `run-feedback` skill): picks ONE `status: open` + `auto_fixable: true` issue, re-proves it red from its fenced repro, fixes it on a `fix/` branch (≤3 iterations, component gates re-run each pass), flips the ledger status in the same commit. **Branch-only — never touches the base branch, never pushes/merges/opens PRs.** Output = PR-ready branch + run report for HUMAN review. Scheduling is operator-side opt-in only (Stage 0 → Stage 1). Full guide: [`QUALITY_FEEDBACK_LOOP.md`](QUALITY_FEEDBACK_LOOP.md). | `run heal-issues` or `/heal-issues` (`--dry-run`) |
 
+For new tasks, `vdd-03-develop` pilots the shared operation checks in `developer-guidelines` §6.5.
+When either condition applies, the Builder records the evidence before the first full gate.
+The brief carries that record and the first log for review.
+If no full gate runs, the brief states that status and carries the record at hand-off.
+
 ---
 
 ## 3. Atomic Actions

@@ -264,6 +264,33 @@ verifiers still found 23, 17 and 17 new regressions in three successive waves: a
 parsing or measuring code moves verdicts on inputs its own test does not hold. A fourth wave with
 a closed list of 12 items ended with one MINOR regression.
 
+### 6.5 Shared operation checks
+
+Apply each condition independently. Use one verification record for both.
+
+1. **Changed behavior.** Apply this check when a shared operation changes observable behavior.
+   A shared operation has multiple callers or entry paths.
+   Check changes to authorization, validation, errors, side effects, or ordering.
+   Also apply it to a single call with an affected trust boundary.
+   Before editing, list the affected calls and what changes for each.
+   Include indirect callers and test setup that depend on the changed behavior.
+   At each affected trust boundary, verify that validation precedes use of the input.
+   Verify authorization for the affected resource before any protected read or side effect.
+   Verify that observable errors disclose only information the caller may access.
+2. **Narrower synchronization.** Apply this check when synchronization covers less work or fewer resources.
+   This includes waits, locks, flushes, invalidation, and transaction boundaries.
+   Apply it even if the operation has one caller or the same signature.
+   Before editing, compare the old and new effects and list the work that stops.
+   Identify affected calls and test setup. Name who will perform each effect that must continue.
+   For each intentional removal, record the change and cite a test for the new behavior.
+
+Resolve gaps and record targeted check results before the change's first full regression run.
+If the task has no full run, resolve gaps and record results before hand-off.
+Record call paths, decisions, and outcomes. Keep secret values and private payloads out of the record.
+
+**Why.** In task 002-05 of vibe_tree, a later caller review found an authorization gap after a green
+gate. The same change removed work on which the test setup depended.
+
 ## 7. Language Specific Guidelines
 - **Dynamic Loading:** If you are working in a specific language, you MUST read the corresponding guideline file from `references/languages/` if it exists.
   - Go: `references/languages/golang.md`

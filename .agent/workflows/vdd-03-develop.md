@@ -25,6 +25,12 @@ contract:
    through the session-state procedure.
 2. **Implementation Loop**:
     - **Step 2.1 (Builder)**: Implement the task (Stub -> Implementation). **Plan status**: on the first round, set the task `in-progress` by the rule of `skill-planning-format` §2.2, which then runs `plan_gantt.py docs/PLAN.md --write docs/PLAN.md` and its `--check`. An agent dispatched to a single task skips every plan-status and checklist edit of this workflow and reports instead (`skill-planning-format` §2.2 step 7).
+      **Shared operation pilot (`developer-guidelines` §6.5).** For a new task, evaluate both conditions before editing.
+      A task resumed after its first Builder entry keeps the evidence contract from that entry.
+      When either condition applies, start the verification record before implementation.
+      Before the change's first full regression run, preserve a snapshot of the completed record.
+      At the start of that run's log, record the time with offset and the snapshot's path and SHA-256.
+      Record the test command next, then invoke it. Keep this evidence with the task across later runs.
     - **Step 2.2 (Verification)**: Write and run automated tests. Perform manual verification (HITL).
       Every guard the change adds is proven by a planting, and a planting is a measurement: run the
       suite to the end under it (no `-x` / `--maxfail`), label each planting with the behaviour it
@@ -65,6 +71,14 @@ contract:
       own pin (`pyproject`, `go.mod`, `package.json` engines), never from memory — so a form new
       to that version is judged against it (persona rule 7) rather than against a reviewer's
       recollection of the language.
+    - **Shared operation evidence.** When either pilot condition applies, include the verification record.
+      Include its pre-run snapshot and the first full regression run log.
+      If the task had no full run, include the record and state that status.
+      The reviewer checks affected calls, including calls outside the diff.
+      The reviewer checks targeted results and compares the snapshot digest with the first log entry.
+      The reviewer verifies that the entry precedes the test command.
+      The reviewer reports missing required evidence as an unmet requirement.
+      Record unverifiable chronology as `NOT VERIFIED`.
     - **Round and integrity gate (shared with the chain)**: Before dispatch, reserve the
       attempt with `vdd_review_state.py start` using the measured fingerprint. A failed
       reservation or unavailable measurement blocks dispatch. With the round reserved, add its

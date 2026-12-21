@@ -1,88 +1,97 @@
-# PLAN 149 — Codex VDD parity
+# PLAN 150 — Shared operation checks (WI-71)
 
-Base revision `55488972e9b3bc829d7d9ced054021a7eabf05d5`.
+**Base revision** `eee36c458061e600e16c5507ca0ce4252a5f58eb`
 
 ## Paths
 
-Edit existing tracked paths
+Edit existing tracked paths.
 
-- `AGENTS.md`
-- `.agent/skills/skill-parallel-orchestration/SKILL.md`
-- `.agent/skills/skill-parallel-orchestration/references/codex-cli.md`
-- `.agent/skills/skill-session-state/SKILL.md`
+- `.agent/skills/developer-guidelines/SKILL.md`
 - `.agent/workflows/vdd-03-develop.md`
-- `.agent/workflows/vdd-05-run-full-task.md`
-- `.agent/workflows/vdd-multi.md`
-- `.claude/agents/security-auditor.md`
-- `System/Docs/ORCHESTRATOR.md`
-- `System/Docs/SESSION_CONTEXT_GUIDE.md`
 - `System/Docs/SKILLS.md`
 - `System/Docs/WORKFLOWS.md`
-- `docs/ARCHITECTURE.md`
+- `docs/BACKLOG.md`
 - `docs/TASK.md`
-- `tests/test_tree_fingerprint.py`
-- `tests/test_frozen_tree_contract.py`
-- `tests/test_session_state_contract.py`
-- `docs/issues/wir-13-agents-md-addresses-cursor-and-its-direct-reference-rule-for-codex-contradicts-the-runtime-detector-that-vdd-multi-runs.md`
-- `docs/issues/wir-12-vdd-03-develop-runs-the-adversarial-review-as-an-in-session-persona-against-the-fresh-context-rule-of-vdd-adversarial.md`
-- `docs/issues/vnd-2-codex-cli-md-describes-codex-as-of-2026-06-no-fork-turns-no-peer-messaging-a-retired-model-as-the-example.md`
-- `docs/issues/ss-7-session-state-keeps-no-vdd-round-number-and-no-last-fingerprint-a-resumed-task-restarts-the-round-bound.md`
-- `docs/issues/pt-2-the-tree-fingerprint-formula-and-the-documented-commands-are-posix-only-and-codex-on-windows-runs-powershell.md`
-- `docs/issues/vnd-1-codex-critics-rely-on-sandbox-mode-which-an-agent-file-does-not-override-per-the-current-codex-docs.md`
-
-Create
-
-- `.agent/tools/tree_fingerprint.py`
-- `.agent/tools/vdd_review_state.py`
 - `docs/PLAN.md`
-- `docs/reviews/framework-audit-149.md`
-- `docs/tasks/task-146-prompt-audit-wording.md`
 
-## Tasks
+Create paths.
 
-### Task 149.1 — WIR-13 (R1)
+- `docs/tasks/task-149-codex-vdd-parity.md`
+- `docs/plans/plan-149-codex-vdd-parity.md`
+- `docs/tasks/task-150-01-shared-operation-pilot.md`
+- `docs/reviews/framework-audit-150.md`
+- `docs/backlog/wi-71-check-callers-before-the-first-full-regression-run.md`
+- `docs/backlog/wi-72-fix-the-windows-security-audit-launcher.md`
 
-- [x] Give a valid current-runtime hint priority over tool and checkout evidence. Use this
-  rule in the Codex bootstrap and both review entry points. Check the mixed checkout and
-  retain a documented degraded path if independent dispatch cannot run.
+Record resolver repairs in the framework audit under `framework-upgrade` §4.5.
+Step 8 changed zero inbound paths.
 
-### Task 149.2 — WIR-12 (R2, R5)
+<!-- contract:sequence -->
 
-- [x] Reuse the PT-2 tool and regression coverage from `e817100`, without merging the full
-  PT-2 task. Check same-tree Windows shell parity and a content-only mutation fixture.
-- [x] Pin one reviewed fingerprint and send a bounded brief with evidence, task, persona and
-  versions using a fresh reviewer. Keep the parent-only control value out of the brief.
-  Check the returned quote, parent/child context isolation and effective write capability
-  on an ignored fixture. Keep VND-1 linked if the role boundary remains unverified.
+## Task Execution Sequence
 
-### Task 149.3 — VND-2 (R3)
+### 150-01 — Shared operation pilot
 
-- [x] Record the WIR-12 result, current tools and context options. Mark multi-critic and
-  named-role behavior separately when no corresponding observation was collected.
+Read [task 150-01](tasks/task-150-01-shared-operation-pilot.md).
 
-### Task 149.4 — SS-7 (R4)
+- [x] Add independent conditions and one evidence record. AC-1, AC-2, AC-5.
+- [x] Connect Builder and its reviewer brief to the rule. AC-3, AC-4, AC-6.
+- [x] Update the guides and file WI-71. AC-8.
+- [x] Verify the scenario matrix and structural checks. AC-7.
 
-- [x] Add subprocess regressions before implementing the checkpoint. Use one JSON sidecar
-  in the worktree's ignored session directory, keyed by stable task name and serialized
-  under the existing session lock. Use the existing state path, entry guard and atomic
-  replace. A reserved round survives interruption, and completing it requires its number
-  and fingerprint. Cover stale verdicts, interrupted attempts and incompatible state.
-- [x] Use the same checkpoint in single-task and chain VDD. Exercise two separate processes
-  around a pause, verify that the reloaded fingerprint matches, and reject round four
-  after three spent rounds. Verify isolation across tasks and legacy sessions.
+### Execution and verification
 
-## Verification and rollback
+1. Pin four trigger scenarios, including the combined case and the inactive case.
+2. Add the prose rule and connect the existing workflow steps.
+3. Update the documentation and Registry B.
+4. Walk the scenarios through the skill and pilot. Include a single consumer and a missing first-run record.
+5. Run workflow smoke, prompt reference, skill and register validation.
+6. Run the framework regression suite and report any baseline differences.
+7. Run Code Review and the defensive Security Audit on the same reviewed tree.
+8. Resolve or record reference findings in the framework audit.
 
-The [framework audit](reviews/framework-audit-149.md) records the fresh review probe,
-Windows baseline comparison and security scan coverage. Full acceptance awaits those gates.
+Validation commands:
 
-- [x] Run the TASK and PLAN validators, affected pytest selections, skill validation, workflow
-  smoke, registry synchronization, positional reference gate and `git diff --check`.
-- [x] Run Code Review and Security Audit on one frozen diff and record results. Prior settings
-  and their allow rules are baseline evidence. The existing allowed updater is unmodified
-  and does not import the new tool. Any newly matched allow rule or hook requires §3.4 review
-  before acceptance.
-- With operator confirmation, use framework-upgrade §5 and the base above. Limit any
-  rollback to the named paths and any recorded reference repairs, keeping the audit and the
-  operator's pre-existing `.claude/settings.json` edit. Ignored session state is outside
-  rollback. Verify status against the initial operator edit plus the retained audit.
+- `python -B System/scripts/smoke_workflows.py --root .`
+- `python -B System/scripts/check_prompt_references.py --root .`
+- `python -B .agent/skills/skill-creator/scripts/validate_skill.py .agent/skills/developer-guidelines`
+- `python -B .agent/skills/skill-spec-validator/scripts/validate.py --mode plan docs/PLAN.md docs/TASK.md`
+- `python -B tests/run_tests.py`
+- `python -B .agent/skills/documentation-standards/scripts/check_positional_refs.py --targets-changed --fix`
+
+## Rollback
+
+Before commit, use the path-scoped fallback in `framework-upgrade` §5 with operator confirmation.
+Restore the declared tracked paths from the base revision.
+Remove only declared created files and retain the framework audit.
+The operator commits the upgrade after the gates.
+
+## Schedule
+
+<!-- contract:schedule -->
+
+```json
+{
+  "schema": "plan-schedule/v1",
+  "tasks": [
+    {"id": "150-01", "title": "Shared operation pilot", "stage": "Upgrade", "est": 3, "deps": [], "status": "done"}
+  ]
+}
+```
+
+<!-- generated:plan-gantt-start -->
+<!-- generated:plan-gantt-end -->
+
+<!-- contract:coverage -->
+
+## Use Case Coverage
+
+| Use Case | Task |
+|---|---|
+| UC-01 | 150-01 |
+| UC-02 | 150-01 |
+
+## Follow-up
+
+The operator accepted the pilot with Security Audit `INCOMPLETE`.
+The audit launcher is deferred to [WI-72](backlog/wi-72-fix-the-windows-security-audit-launcher.md).

@@ -73,6 +73,7 @@ a closed item is the answer to a question someone will ask again.
 ## Discovered issues / work-items
 
 <!-- feedback:discovered-issues -->
+- **WI-72** [Fix the Windows security audit launcher](backlog/wi-72-fix-the-windows-security-audit-launcher.md) — status `open`, opened 2026-12-21
 - **WI-70** [Cursor, Gemini CLI and Antigravity: install the generated critic wrappers and give each vendor's adapter a parity check](backlog/wi-70-cursor-gemini-cli-and-antigravity-install-the-generated-critic-wrappers-and-give-each-vendor-s-adapter-a-parity-check.md) — effort `M`, status `open`, opened 2026-12-20
 - **WI-69** [Workflow invocation in Codex: an alias table in `AGENTS.md`, then command skills under `.agents/skills`](backlog/wi-69-workflow-invocation-in-codex-an-alias-table-in-agents-md-then-command-skills-under-agents-skills.md) — effort `S`, status `open`, opened 2026-12-20
 - **WI-68** [A model map for non-Claude roles (Claude class to Codex model and reasoning effort), chosen at install time](backlog/wi-68-a-model-map-for-non-claude-roles-claude-class-to-codex-model-and-reasoning-effort-chosen-at-install-time.md) — effort `M`, status `open`, opened 2026-12-20
@@ -99,6 +100,7 @@ a closed item is the answer to a question someone will ask again.
 
 ## Closed
 
+- **WI-71** [Check callers before the first full regression run](backlog/wi-71-check-callers-before-the-first-full-regression-run.md) — status `done`, opened 2026-12-21 · **done 2026-12-21** (TASK 150): operator accepted the pilot with Security Audit `INCOMPLETE`. Audit launch follow-up is WI-72.
 - **WI-63** [The anchor registry has no anchor for the sections of a Light TASK](backlog/wi-63-the-anchor-registry-has-no-anchor-for-the-sections-of-a-light-task.md) — effort `S`, status `done`, opened 2026-11-07 · **done 2026-11-07** (TASK 143): `documentation-standards` §4.4 registers the four anchors of a Light TASK
 - **WI-62** [An orchestrator that dispatches a plan's tasks itself leaves docs/PLAN.md stale](backlog/wi-62-an-orchestrator-that-dispatches-a-plan-s-tasks-itself-leaves-docs-plan-md-stale.md) — effort `S`, status `done`, opened 2026-11-06 · **done 2026-11-06** (TASK 140): `skill-planning-format` §2.2 binds whoever starts a plan's task and ticks its checklist
 - **WI-61** [The session bootstrap gives no sign that a restored state is stale](backlog/wi-61-the-session-bootstrap-gives-no-sign-that-a-restored-state-is-stale.md) — effort `S`, status `done`, opened 2026-10-29 · **done 2026-10-30** (TASK 138): the restore announcement names the date of `last_updated`
