@@ -1,4 +1,4 @@
-# TASK 150 — Shared operation checks (WI-71)
+# TASK 151 — Windows security audit launcher (WI-72)
 
 <!-- contract:meta -->
 
@@ -6,112 +6,74 @@
 
 | Field | Value |
 |---|---|
-| Task ID | 150 |
-| Slug | shared-contract-checks |
+| Task ID | 151 |
+| Slug | windows-audit-launcher |
 | Type | Framework Upgrade |
-| Base revision | `eee36c458061e600e16c5507ca0ce4252a5f58eb` |
+| Base revision | `4d22a656b3e83f5d8b68c5f0e3557f5a28ef6d43` |
 
 <!-- contract:problem -->
 
 ## 1. General Description
 
-In vibe_tree task 002-05, a caller review found a late authorization check after a green gate.
-The second full run took 21 min 34 s.
-The same task narrowed a shared wait, and ten integration cases timed out.
-The test setup relied on work performed by the broader wait.
-The project recorded these events as WI-77 and WI-78 at `38212c0`.
+On Windows, Python failed to start bare `npm` with WinError 2.
+The same process started the installed `npm.cmd` and returned its version.
+The dependency and external audit paths both use the bare command.
+The TASK 150 audit recorded three unaudited renderer lockfiles.
+It also reported missing external tools after the scan started.
 
-Add one shared rule to `developer-guidelines`.
-Pilot evidence collection and review in `vdd-03-develop`.
-Track both conditions in framework WI-71.
+Fix both npm calls in [WI-72](backlog/wi-72-fix-the-windows-security-audit-launcher.md).
+Report tool availability before the requested dependency or external scans start.
 
 ## 2. Use Cases
 
-### UC-01. Verify the behavior of affected callers
+### UC-01. Start the audit with the host's npm launcher
 
-**Actors.** Developer and Code Reviewer.
+**Actor.** Framework operator.
 
-**Preconditions.** A task changes a shared operation's observable behavior.
-This includes authorization, validation, errors, side effects, and ordering.
-A single affected call at a trust boundary also qualifies.
+**Precondition.** The requested scan selects an npm lockfile with an adjacent manifest.
 
 **Main scenario.**
 
-1. The developer inventories affected calls before editing.
-2. The inventory includes indirect callers and dependent test setup.
-3. For an affected trust boundary, the developer checks input validation, resource authorization and error disclosure.
-4. The developer verifies affected behavior with targeted checks.
-5. The developer resolves gaps and records results before the first full regression run of the change.
-6. The pilot reviewer checks the calls and evidence sequence.
+1. On Windows, resolve a supported npm launcher from absolute PATH entries.
+2. Start the launcher with the existing audit arguments and isolated working directory.
+3. Preserve the logical tool name and command in the report.
+4. On POSIX, keep the existing invocation.
 
-**Alternatives.**
+**Alternatives.** Report a missing launcher as a skipped npm check.
+When npm returns a registry error, report the execution error and preserve incomplete status.
 
-- An unchanged contract leaves this condition inactive.
-- A task with no full regression run supplies the evidence before hand-off.
+### UC-02. Check tool availability before scanning
 
-**Postcondition.** The record identifies the checked calls and the evidence for the changed behavior.
+**Actor.** Framework operator.
 
-### UC-02. Identify work removed by narrower synchronization
-
-**Actors.** Developer and Code Reviewer.
-
-**Preconditions.** A task narrows a wait, lock, flush, invalidation, or transaction boundary.
-This condition applies with one caller and with an unchanged signature.
+**Precondition.** The operator requests a dependency or external scan, or the full audit.
 
 **Main scenario.**
 
-1. The developer compares the old and new effects before editing.
-2. The developer identifies who depends on each removed effect.
-3. The record names the code or test setup that keeps each required effect.
-4. The developer cites a test for each intentional behavior removal.
-5. The developer records targeted results before the first full regression run of the change.
-
-**Alternatives.**
-
-- When UC-01 also applies, both conditions use the same call inventory.
-- A task with no full regression run supplies the evidence before hand-off.
-
-**Postcondition.** The record identifies the new owner of retained work and checks intentional removals.
-
-### Acceptance Criteria
+1. Determine selected slots from the scan type, project types, Git context, and lockfiles.
+2. Report the available tools and any missing slots on stderr before scanning.
+3. Report fallbacks as alternatives within their slots.
+4. Run the requested scan and derive its verdict from its actual outcomes.
 
 <!-- contract:rtm -->
 
+## 3. Acceptance Criteria
+
 | ID | Requirement |
 |---|---|
-| AC-1 | Both conditions are documented in the shared skill. |
-| AC-2 | No project flags or caller threshold are required. |
-| AC-3 | The VDD brief carries the record and first gate log. |
-| AC-4 | The log identifies the preceding evidence snapshot. |
-| AC-5 | Tasks without a full run provide evidence at hand-off. |
-| AC-6 | The reviewer checks affected calls and chronology. |
-| AC-7 | Scenario checks cover independent, combined and inactive conditions. |
-| AC-8 | The guides are updated and Registry B holds one item. |
-
-- **AC-1.** `developer-guidelines` states both conditions and their deadlines.
-- **AC-2.** Review flags and the number of callers require no project-specific configuration.
-- **AC-3.** The pilot hands the record and first gate log to the reviewer when applicable.
-- **AC-4.** The first applicable gate log identifies an exact evidence snapshot by path and digest.
-- **AC-5.** If no full run occurs, the brief states that status and carries the verification record.
-- **AC-6.** The reviewer checks affected calls outside the diff and identifies unverifiable chronology.
-- **AC-7.** Scenario checks cover either condition alone, both together, and an inactive case.
-- **AC-8.** The two framework guides describe the rule and pilot. Registry B carries one WI-71.
-
-## 3. Non-functional Requirements
-
-- A single call may be recorded in one line with a test reference.
-- Evidence may use an existing task artifact and gate log.
-- Evidence describes outcomes and paths without recording secrets or private payloads.
+| AC-1 | Both Windows npm paths start the installed launcher. |
+| AC-2 | The POSIX invocation and audit arguments are preserved. |
+| AC-3 | A missing launcher and a registry error give distinct results. |
+| AC-4 | Readiness precedes scans and identifies required tools and fallbacks. |
+| AC-5 | A Windows probe records the outcome of the three renderer lockfiles. |
+| AC-6 | Existing verdict semantics and isolated lockfile copies are preserved. |
 
 ## 4. Constraints and Assumptions
 
-- Scope covers the shared skill and the single-task VDD pilot.
-- The change adds prose and review evidence requirements.
-- Existing hooks, permissions, runtime dispatch, retry bounds and session schemas stay as authored.
-- The pilot applies to new tasks entering Builder with the updated workflow.
-- Tasks already in review or finalization retain their existing evidence contract.
-- The original checkout and the consuming project are read-only sources for this upgrade.
-
-## 5. Open Questions
-
-The pilot will measure the effort of collecting evidence in tasks with one or two call sites.
+- Scope is the existing audit CLI, its tests and its documentation.
+- Use fixed arguments. The audited project's files do not supply command arguments.
+- Skip implicit current-directory and relative PATH lookups for the new Windows launch path.
+- Readiness starts no tools and leaves the JSON report on stdout.
+- Test with local stubs and a Windows probe that uses a loopback registry.
+- External tool installation and registry access remain operator decisions.
+- No hook, permission, workflow registration, or persisted state schema changes.

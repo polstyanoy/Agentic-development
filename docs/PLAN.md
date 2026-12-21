@@ -1,70 +1,65 @@
-# PLAN 150 — Shared operation checks (WI-71)
+# PLAN 151 — Windows security audit launcher
 
-**Base revision** `eee36c458061e600e16c5507ca0ce4252a5f58eb`
+**Base revision** `4d22a656b3e83f5d8b68c5f0e3557f5a28ef6d43`
 
 ## Paths
 
-Edit existing tracked paths.
+Edit tracked paths.
 
-- `.agent/skills/developer-guidelines/SKILL.md`
-- `.agent/workflows/vdd-03-develop.md`
+- `.agent/skills/security-audit/SKILL.md`
+- `.agent/skills/security-audit/scripts/audit/__init__.py`
+- `.agent/skills/security-audit/scripts/audit/helpers.py`
+- `.agent/skills/security-audit/scripts/audit/scanners.py`
+- `.agent/skills/security-audit/scripts/audit/external.py`
+- `.agent/skills/security-audit/scripts/run_audit.py`
+- `tests/test_lockfile_audit.py`
 - `System/Docs/SKILLS.md`
 - `System/Docs/WORKFLOWS.md`
-- `docs/BACKLOG.md`
 - `docs/TASK.md`
 - `docs/PLAN.md`
 
 Create paths.
 
-- `docs/tasks/task-149-codex-vdd-parity.md`
-- `docs/plans/plan-149-codex-vdd-parity.md`
-- `docs/tasks/task-150-01-shared-operation-pilot.md`
-- `docs/reviews/framework-audit-150.md`
-- `docs/backlog/wi-71-check-callers-before-the-first-full-regression-run.md`
-- `docs/backlog/wi-72-fix-the-windows-security-audit-launcher.md`
+- `docs/tasks/task-150-shared-contract-checks.md`
+- `docs/plans/plan-150-shared-contract-checks.md`
+- `docs/tasks/task-151-01-windows-audit-launcher.md`
+- `docs/reviews/framework-audit-151.md`
 
-Record resolver repairs in the framework audit under `framework-upgrade` §4.5.
-Step 8 changed zero inbound paths.
+Archive Step 8 rewrote zero inbound paths.
+Record any positional reference repairs in the audit.
 
 <!-- contract:sequence -->
 
 ## Task Execution Sequence
 
-### 150-01 — Shared operation pilot
+### 151-01 — Windows audit launcher and readiness
 
-Read [task 150-01](tasks/task-150-01-shared-operation-pilot.md).
+[Task card](tasks/task-151-01-windows-audit-launcher.md)
 
-- [x] Add independent conditions and one evidence record. AC-1, AC-2, AC-5.
-- [x] Connect Builder and its reviewer brief to the rule. AC-3, AC-4, AC-6.
-- [x] Update the guides and file WI-71. AC-8.
-- [x] Verify the scenario matrix and structural checks. AC-7.
+- [x] Pin the failed Windows launch and preserve the POSIX command. AC-1, AC-2.
+- [x] Route both audit executions through the same Windows resolver. AC-1, AC-3, AC-6.
+- [x] Report availability for selected slots before the scan. AC-4, AC-6.
+- [x] Record results for the three renderer lockfiles on Windows. AC-5.
+- [x] Update guidance and record review outcomes.
 
-### Execution and verification
+## Verification
 
-1. Pin four trigger scenarios, including the combined case and the inactive case.
-2. Add the prose rule and connect the existing workflow steps.
-3. Update the documentation and Registry B.
-4. Walk the scenarios through the skill and pilot. Include a single consumer and a missing first-run record.
-5. Run workflow smoke, prompt reference, skill and register validation.
-6. Run the framework regression suite and report any baseline differences.
-7. Run Code Review and the defensive Security Audit on the same reviewed tree.
-8. Resolve or record reference findings in the framework audit.
+1. Run the new regression cases against the baseline and record the missing behavior.
+2. Check both npm executions with a benign Windows launcher fixture.
+3. Check POSIX arguments, readiness output ordering, and missing-tool outcomes.
+4. Run the Windows CLI against the renderer lockfiles with registry traffic limited to loopback.
+5. Run the installed validator and the affected security audit tests.
+6. Compare the Windows framework regression results against the base when needed.
+7. Run the Code Reviewer and defensive Security Auditor checks on the same code.
 
-Validation commands:
-
-- `python -B System/scripts/smoke_workflows.py --root .`
-- `python -B System/scripts/check_prompt_references.py --root .`
-- `python -B .agent/skills/skill-creator/scripts/validate_skill.py .agent/skills/developer-guidelines`
-- `python -B .agent/skills/skill-spec-validator/scripts/validate.py --mode plan docs/PLAN.md docs/TASK.md`
-- `python -B tests/run_tests.py`
-- `python -B .agent/skills/documentation-standards/scripts/check_positional_refs.py --targets-changed --fix`
+The registry-denial case checks the dependency JSON error and the full audit summary.
+The external npm tool record continues to report the tool's actual exit code.
+A successful readiness check reports tool availability. The audit verdict uses execution results.
 
 ## Rollback
 
-Before commit, use the path-scoped fallback in `framework-upgrade` §5 with operator confirmation.
-Restore the declared tracked paths from the base revision.
-Remove only declared created files and retain the framework audit.
-The operator commits the upgrade after the gates.
+Use the path-scoped fallback in `framework-upgrade` §5 after operator confirmation.
+Restore declared tracked paths from the base. Preserve the audit.
 
 ## Schedule
 
@@ -74,7 +69,7 @@ The operator commits the upgrade after the gates.
 {
   "schema": "plan-schedule/v1",
   "tasks": [
-    {"id": "150-01", "title": "Shared operation pilot", "stage": "Upgrade", "est": 3, "deps": [], "status": "done"}
+    {"id": "151-01", "title": "Windows audit launcher", "stage": "Upgrade", "est": 3, "deps": [], "status": "in-progress"}
   ]
 }
 ```
@@ -88,10 +83,5 @@ The operator commits the upgrade after the gates.
 
 | Use Case | Task |
 |---|---|
-| UC-01 | 150-01 |
-| UC-02 | 150-01 |
-
-## Follow-up
-
-The operator accepted the pilot with Security Audit `INCOMPLETE`.
-The audit launcher is deferred to [WI-72](backlog/wi-72-fix-the-windows-security-audit-launcher.md).
+| UC-01 | 151-01 |
+| UC-02 | 151-01 |

@@ -28,6 +28,29 @@ from .config import (
 TOOL_TIMEOUT = 600
 
 
+def windows_npm_launcher() -> Optional[str]:
+    """Resolve npm from explicitly configured, absolute Windows PATH entries."""
+    for entry in os.get_exec_path():
+        directory = Path(entry.strip('"'))
+        if not directory.is_absolute():
+            continue
+        for name in ("npm.exe", "npm.cmd"):
+            candidate = directory / name
+            if candidate.is_file():
+                return str(candidate)
+    return None
+
+
+def npm_audit_argv(cmd: List[str]) -> List[str]:
+    """Use the Windows launcher by path and keep the existing fixed audit arguments."""
+    if os.name != "nt":
+        return cmd
+    launcher = windows_npm_launcher()
+    if launcher is None:
+        raise FileNotFoundError("npm.exe or npm.cmd not found in absolute PATH entries")
+    return [launcher, *cmd[1:]]
+
+
 def run_tool(cmd: List[str], cwd: str, slot: str, where: str = ".") -> Dict:
     """Run one external tool and return its tool record (TASK 118 R1.1).
 
@@ -41,7 +64,8 @@ def run_tool(cmd: List[str], cwd: str, slot: str, where: str = ".") -> Dict:
     print(f"[*] Running: {cmd_str}", file=sys.stderr)
     sys.stderr.flush()
     try:
-        result = subprocess.run(cmd, cwd=cwd, check=False, timeout=TOOL_TIMEOUT, stdout=2)
+        argv = npm_audit_argv(cmd) if cmd[0] == "npm" else cmd
+        result = subprocess.run(argv, cwd=cwd, check=False, timeout=TOOL_TIMEOUT, stdout=2)
     except FileNotFoundError:
         print(f"[!] Tool not found: {cmd[0]}", file=sys.stderr)
         record["status"] = "not_installed"
